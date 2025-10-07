@@ -1,9 +1,3 @@
-//
-//  RecipeDetailInteractor.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
 
 import Foundation
 
@@ -16,15 +10,15 @@ final class RecipeDetailInteractor: RecipeDetailInteractorProtocol {
         self.repo = repo
         self.recipe = recipe
     }
-    func update(updatedRecipe: Recipe) { // Ensure this signature is used
-        self.recipe = updatedRecipe // Update the interactor's stored recipe [cite: 99, 100]
-        repo.update(updatedRecipe)  // Update the repository [cite: 101, 102]
-        presenter?.view?.show(updatedRecipe) // Tell the view to refresh with the new data [cite: 103]
+    func update(updatedRecipe: Recipe) {
+        self.recipe = updatedRecipe
+        repo.update(updatedRecipe)
+        presenter?.view?.show(updatedRecipe)
     }
     func updateRecipe(_ updatedRecipe: Recipe) {
-         self.recipe = updatedRecipe           // Update the interactor's stored recipe
-         repo.update(updatedRecipe)            // Update the repository
-         presenter?.view?.show(updatedRecipe)  // Tell the view to refresh with the new data
+         self.recipe = updatedRecipe
+         repo.update(updatedRecipe)            
+         presenter?.view?.show(updatedRecipe)
      }
 
     func load() {

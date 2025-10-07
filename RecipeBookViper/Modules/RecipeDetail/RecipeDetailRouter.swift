@@ -1,9 +1,4 @@
-//
-//  RecipeDetailRouter.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
+
 
 import SwiftUI
 
@@ -42,13 +37,11 @@ final class RecipeDetailRouter: RecipeDetailRouterProtocol  {
     
     func presentEditor(for recipe: Recipe, onSaved: @escaping (Recipe) -> Void) {
            
-           // 1. Safely unwrap the stored repository
            guard let repo = self.repo else {
                fatalError("Repository not set in RecipeDetailRouter.")
            }
            
-           // 2. FIX: Provide the required 'repo' argument
-           // The call signature is now: RecipeEditorRouter.build(repo:..., editing:..., onSaved:...)
+        
            let vc = RecipeEditorRouter.build(repo: repo, editing: recipe, onSaved: onSaved)
 
            navigation?.present(UINavigationController(rootViewController: vc), animated: true)

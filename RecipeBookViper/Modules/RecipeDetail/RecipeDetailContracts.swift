@@ -1,9 +1,3 @@
-//
-//  RecipeDetailContracts.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
 
 import Foundation
 
@@ -22,7 +16,7 @@ protocol RecipeDetailInteractorProtocol: AnyObject {
     func load()
     func toggleFavorite()
     var recipe: Recipe { get }
-    func updateRecipe(_ updatedRecipe: Recipe)
+   func updateRecipe(_ updatedRecipe: Recipe)
     func update(updatedRecipe: Recipe)
 
 }

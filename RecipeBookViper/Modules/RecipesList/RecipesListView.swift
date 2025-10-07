@@ -1,43 +1,41 @@
-//
-//  RecipesListView.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
+
 
 import SwiftUI
 import Combine
 
-// A small adapter so SwiftUI view conforms to the ViewProtocol.
 final class RecipesListViewAdapter: ObservableObject, RecipesListViewProtocol {
     @Published var items: [Recipe] = []
     
     func displayRecipes(_ items: [Recipe]) {
         DispatchQueue.main.async {
             self.items = items
-            print("Updated items: \(self.items)")  // Debugging line
+            print("Updated items: \(self.items)")
         }
     }
 }
 
+
 struct RecipesListView: View {
-    // Presenter controller is held outside via closure calls
     let controller: RecipesListPresenterProtocol
-    @ObservedObject private var adapter: RecipesListViewAdapter // Changed to @ObservedObject
+    @ObservedObject private var adapter: RecipesListViewAdapter
     @State private var searchText = ""
     @State private var sort: RecipesListSort = .recent
 
     init(controller: RecipesListPresenterProtocol, adapter: RecipesListViewAdapter = RecipesListViewAdapter()) {
         self.controller = controller
-        self._adapter = ObservedObject(wrappedValue: adapter) // Initialize adapter through the init
+        self._adapter = ObservedObject(wrappedValue: adapter)
     }
 
     var body: some View {
         List {
             ForEach(adapter.items) { r in
                 VStack(alignment: .leading) {
-                    Text(r.title).font(.headline)
-                    Text("Ingredients: \(r.ingredients)").font(.subheadline)
+                    Text(r.title)
+                        .font(.headline)
+                        .foregroundColor(.pink)
+                    
+                    Text("Ingredients: \(r.ingredients)")
+                        .font(.subheadline)
                 }
                 .contentShape(Rectangle())
                 .onTapGesture { controller.didSelectRecipe(id: r.id) }
@@ -49,17 +47,26 @@ struct RecipesListView: View {
             }
         }
         .searchable(text: $searchText, placement: .navigationBarDrawer)
-        .onChange(of: searchText) { controller.applySearch(searchText) } 
+        .tint(.pink)
+        
+        .onChange(of: searchText) { controller.applySearch(searchText) }
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
-                Menu {
-                    Button("Title (A–Z)") { sort = .titleAsc; controller.applySort(by: .titleAsc) }
-                    Button("Title (Z–A)") { sort = .titleDesc; controller.applySort(by: .titleDesc) }
-                    Button("Recent")      { sort = .recent; controller.applySort(by: .recent) }
-                } label: { Label("Sort", systemImage: "arrow.up.arrow.down") }
-            }
+                            Menu {
+                                Button("Title (A–Z)") { sort = .titleAsc; controller.applySort(by: .titleAsc) }
+                                Button("Title (Z–A)") { sort = .titleDesc; controller.applySort(by: .titleDesc) }
+                                Button("Recent") { sort = .recent; controller.applySort(by: .recent) }
+                            } label: {
+                                Image(systemName: "arrow.up.arrow.down")
+                                    .foregroundColor(.pink)
+                            }
+                          
+                        }
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button { controller.didTapAdd() } label: { Image(systemName: "plus") }
+                Button { controller.didTapAdd() } label: {
+                    Image(systemName: "plus")
+                        .foregroundColor(.pink)
+                }
             }
         }
         .navigationTitle("Recipes")
@@ -67,9 +74,9 @@ struct RecipesListView: View {
     }
 }
 
-// Bridge so presenter can call displayRecipes on the SwiftUI view:
+ 
 extension UIHostingController where Content == RecipesListView {
-    var viperView: RecipesListViewProtocol {   // ← renamed (was rootView)
+    var viperView: RecipesListViewProtocol {
         (self.rootView as RecipesListView).protocolProxy
     }
 }

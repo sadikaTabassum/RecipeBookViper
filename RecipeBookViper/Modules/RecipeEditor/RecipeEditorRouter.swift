@@ -1,18 +1,13 @@
-//
-//  RecipeEditorRouter.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
+
 
 import SwiftUI
 
 final class RecipeEditorRouter: RecipeEditorRouterProtocol {
     weak var presenterVC: UIViewController?
-    var onSaved: ((Recipe) -> Void)?   // or (() -> Void)? if you chose Option A
+    var onSaved: ((Recipe) -> Void)?
 
     static func build(repo: RecipeRepository,editing: Recipe? = nil,
-                      onSaved: @escaping (Recipe) -> Void) -> UIViewController {  // or () -> Void
+                      onSaved: @escaping (Recipe) -> Void) -> UIViewController {
         
         let interactor = RecipeEditorInteractor(repo: repo, editing: editing)
         let presenter = RecipeEditorPresenter()
@@ -31,11 +26,11 @@ final class RecipeEditorRouter: RecipeEditorRouterProtocol {
         return vc
     }
 
-    func close(saved: Recipe?) { // FIX Implement the new signature
-        if let savedRecipe = saved { // [cite: 267]
-            onSaved?(savedRecipe) // CRITICAL FIX Execute the closure with the saved recipe [cite: 268]
+    func close(saved: Recipe?) {
+        if let savedRecipe = saved {
+            onSaved?(savedRecipe)
         }
-        presenterVC?.dismiss(animated: true) // [cite: 269]
+        presenterVC?.dismiss(animated: true)
     }
 }
 

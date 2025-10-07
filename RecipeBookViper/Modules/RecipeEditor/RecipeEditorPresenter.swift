@@ -1,9 +1,4 @@
-//
-//  RecipeEditorPresenter.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
+
 
 import Foundation
 
@@ -11,8 +6,16 @@ final class RecipeEditorPresenter: RecipeEditorPresenterProtocol {
     weak var view: RecipeEditorViewProtocol?
     var interactor: RecipeEditorInteractorProtocol?
     var router: RecipeEditorRouterProtocol?
+    var onSaved: ((Recipe?) -> Void)?
+
 
     func viewDidLoad() { view?.fill(with: interactor?.initialRecipe()) }
+    
+    func saveRecipeChanges() {
+        if let updatedRecipe = interactor?.initialRecipe() {
+            onSaved?(updatedRecipe)  
+        }
+    }
 
     func save(title: String, category: String?, ingredients: String, instructions: String, photoData: Data?) {
         var r = interactor?.initialRecipe() ?? Recipe(title: title, ingredients: ingredients, instructions: instructions)
@@ -28,7 +31,7 @@ final class RecipeEditorPresenter: RecipeEditorPresenterProtocol {
 
     
     func cancel() {
-            // FIX: Pass nil for the 'saved' argument since we are cancelling
+           
             router?.close(saved: nil)
         }
 }

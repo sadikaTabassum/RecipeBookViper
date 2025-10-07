@@ -1,9 +1,3 @@
-//
-//  RecipeEditorView.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
 
 import SwiftUI
 import Combine
@@ -33,14 +27,33 @@ struct RecipeEditorView: View {
             }
             Section("Ingredients") { TextEditor(text: $adapter.ingredients).frame(minHeight: 120) }
             Section("Instructions") { TextEditor(text: $adapter.instructions).frame(minHeight: 160) }
-            Section { Button("Save") { controller.save(title: adapter.title, category: nil,
-                                                       ingredients: adapter.ingredients,
-                                                       instructions: adapter.instructions,
-                                                       photoData: nil) } }
+            
+            // --- Save Button Section ---
+            Section {
+                Button(action: {
+                    controller.save(title: adapter.title, category: nil,
+                                     ingredients: adapter.ingredients,
+                                     instructions: adapter.instructions,
+                                     photoData: nil)
+                }) {
+                    Text("Save")
+                        .frame(maxWidth: .infinity)
+                        .foregroundColor(.white)
+                }
+                .listRowBackground(Color.pink)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+            // --- End Save Button Section ---
+            
         }
         .navigationTitle("Recipe")
         .onAppear { controller.viewDidLoad() }
-        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { controller.cancel() } } }
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") { controller.cancel() }
+                    .foregroundColor(.pink) 
+            }
+        }
     }
 }
 extension UIHostingController where Content == RecipeEditorView {

@@ -1,9 +1,4 @@
-//
-//  RecipesListPresenter.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
+
 
 import Foundation
 
@@ -13,7 +8,9 @@ final class RecipesListPresenter: RecipesListPresenterProtocol {
     var router: RecipesListRouterProtocol?
     var repo: RecipeRepository
     
-    init(repo: RecipeRepository) {  // Update the initializer to accept the repo
+    
+    
+    init(repo: RecipeRepository) {  
           self.repo = repo
       }
     func viewDidLoad() { interactor?.loadRecipes() }
@@ -21,17 +18,15 @@ final class RecipesListPresenter: RecipesListPresenterProtocol {
     
     
     func didTapAdd() {
-            router?.routeToEditor { [weak self] newRecipe in
+         
+            router?.routeToEditor { [weak self] savedRecipe in
                 guard let self = self else { return }
-                
-                // FIX 3: Delegate the add operation to the interactor
-                self.interactor?.addRecipe(newRecipe)
-                
-                // NOTE: The loadRecipes() call is now handled inside the interactor's addRecipe method,
-                // but calling it here is also safe if the interactor didn't do it.
-                // self.interactor?.loadRecipes() // This line is now redundant if interactor calls it.
+
+                print("Recipe added/updated. Reloading list.")
+                self.interactor?.loadRecipes()
             }
         }
+
 
 
     func didSelectRecipe(id: UUID) {

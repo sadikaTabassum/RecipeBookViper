@@ -1,9 +1,4 @@
-//
-//  RecipesListContracts.swift
-//  RecipeBookViper
-//
-//  Created by Sadika Tabassum on 6/10/25.
-//
+
 
 import Foundation
 import UIKit
@@ -35,6 +30,7 @@ protocol RecipesListInteractorProtocol: AnyObject {
     func sortRecipes(_ by: RecipesListSort)
     func addRecipe(_ recipe: Recipe)
     func fetchRecipe(id: UUID)
+    func updateRecipe(_ recipe: Recipe)
     
 }
 

@@ -1,4 +1,3 @@
-// RecipesListInteractor.swift
 
 import Foundation
 import UIKit
@@ -19,7 +18,7 @@ final class RecipesListInteractor: RecipesListInteractorProtocol {
     func loadRecipes() {
         let items = repo.fetchAll()
         print("Fetched recipes: \(items)") 
-        let sortedAndFilteredItems = apply(items) // CRITICAL FIX: Apply sorting and filtering
+        let sortedAndFilteredItems = apply(items)
         presenter?.didLoadRecipes(sortedAndFilteredItems)
     }
     
@@ -38,21 +37,25 @@ final class RecipesListInteractor: RecipesListInteractorProtocol {
 
     func searchRecipes(_ text: String) {
         lastQuery = text
-        loadRecipes() // CRITICAL FIX: Use the updated loadRecipes()
+        loadRecipes()
     }
 
     func sortRecipes(_ by: RecipesListSort) {
         lastSort = by
-        loadRecipes() // CRITICAL FIX: Use the updated loadRecipes()
+        loadRecipes()
     }
     
-    func addRecipe(_ recipe: Recipe) { // <--- ADD THIS METHOD
+    func addRecipe(_ recipe: Recipe) {
           repo.add(recipe)
-          loadRecipes() // Reload the list to display the new recipe
+          loadRecipes()
       }
+    
+    func updateRecipe(_ recipe: Recipe) {
+        repo.update(recipe)
+    }
+
 
     private func apply(_ items: [Recipe]) -> [Recipe] {
-        // Only call repo.search if a query exists
         let base = lastQuery.isEmpty ? items : repo.search(query: lastQuery)
         
         switch lastSort {
